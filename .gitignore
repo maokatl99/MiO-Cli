@@ -1,0 +1,48 @@
+# 构建产物
+out/
+
+# Python 缓存
+__pycache__/
+*.pyc
+*.pyo
+
+# 缓存与临时目录
+.tmp/
+.mio-*/
+.mio-write-test
+
+# 虚拟环境
+.venv/
+venv/
+
+# 测试区和测试镜像
+test/
+
+# 截图
+.screenshots/
+
+# 引擎：独立 git 仓库，只读外部依赖，绝不纳入本仓库
+MIO-KITCHEN-SOURCE/
+
+# AI 代理技能：只公开 create mio-cli-skill，其余为本机私有技能，不上传
+.agents/skills/*
+!.agents/skills/create mio-cli-skill/
+
+# 解包/打包默认落点（`mio-cli unpack boot.img` 会释放到仓库根）
+boot/
+logo/
+vbmeta/
+partitions/
+Output/
+
+# Trae 工作区过程记录（非长期文档）
+.trae/
+
+# 日志
+*.log
+pack.log
+
+# 系统文件
+Thumbs.db
+desktop.ini
+.DS_Store

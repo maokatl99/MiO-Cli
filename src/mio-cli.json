@@ -1,0 +1,10 @@
+{
+    "cacheDir": null,
+    "cacheQuotaGB": 20,
+    "cacheTTLDays": 7,
+    "minFreeGB": 2,
+    "cpioImpl": "Python",
+    "selinuxPatch": false,
+    "projectStructure": "Single",
+    "jobs": 0
+}

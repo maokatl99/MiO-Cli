@@ -1,0 +1,11 @@
+#!/bin/sh
+set -e
+CLI_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+SOURCE_DIR="${MIO_SOURCE_PATH:-$CLI_DIR/../../MIO-KITCHEN-SOURCE}"
+PY="$SOURCE_DIR/.venv/bin/python"
+if [ ! -x "$PY" ]; then
+    echo "[mio-cli] Python venv not found: $PY" >&2
+    exit 2
+fi
+cd "$CLI_DIR"
+PYTHONPATH="$CLI_DIR" PYTHONDONTWRITEBYTECODE=1 exec "$PY" -m mio_cli "$@"

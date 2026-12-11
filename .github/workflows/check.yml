@@ -1,0 +1,37 @@
+name: check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  static:
+    name: 静态检查（Python ${{ matrix.python-version }}）
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      # 语法编译：不需要引擎，纯标准库
+      - name: 编译源码
+        run: python -m compileall -q src/mio_cli scripts/build.py
+
+      # build-config 与语言文件必须是合法 JSON
+      - name: 校验 JSON
+        run: python -c "import json,glob;[json.load(open(p,encoding='utf-8')) for p in glob.glob('scripts/*.json')+glob.glob('src/lang/*.json')]"
+
+      # 语言文件键集合必须与基准 zh-CN.json 完全一致
+      - name: 校验语言文件键集合
+        run: python -c "import json,glob,os,sys;base=set(json.load(open('src/lang/zh-CN.json',encoding='utf-8')));bad=[p for p in glob.glob('src/lang/*.json') if os.path.basename(p)!='zh-CN.json' and set(json.load(open(p,encoding='utf-8')))!=base];print('键集合不一致:',bad) if bad else None;sys.exit(1 if bad else 0)"
+
+      # skill 组装一致性：contents/ 与 mio-cli/references/ 应等价，两份 SKILL.md 应一致
+      - name: 校验 skill 组装一致
+        run: python -c "import filecmp,sys;pairs=[('docs/skill/SKILL.md','docs/skill/mio-cli/SKILL.md')]+[('docs/skill/contents/'+n,'docs/skill/mio-cli/references/'+n) for n in ('commands.md','workflows.md','partitions.md')];bad=[a for a,b in pairs if not filecmp.cmp(a,b,shallow=False)];print('skill 未同步:',bad) if bad else None;sys.exit(1 if bad else 0)"

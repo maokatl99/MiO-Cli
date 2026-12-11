@@ -1,0 +1,48 @@
+{
+    "product": {
+        "name": "mio-cli",
+        "version": "0.3.3-rc1",
+        "target": "win64"
+    },
+    "engine": {
+        "sourcePath": "../MIO-KITCHEN-SOURCE",
+        "sourceEnvVar": "MIO_SOURCE_PATH",
+        "binSubdir": "bin/Windows/AMD64"
+    },
+    "build": {
+        "outputDir": "out",
+        "makeZip": true
+    },
+    "environment": {
+        "pythonMinVersion": "3.10",
+        "requirements": [
+            "pycryptodome>=3.19.0",
+            "Pillow>=10.0.1",
+            "protobuf>=4.25.0",
+            "requests>=2.31.0",
+            "toml>=0.10.2",
+            "zstandard>=0.22.0"
+        ],
+        "binaries": [
+            "afptool.exe",
+            "brotli.exe",
+            "busybox.exe",
+            "cpio.exe",
+            "cygwin1.dll",
+            "dtc.exe",
+            "e2fsdroid.exe",
+            "extract.erofs.exe",
+            "img2simg.exe",
+            "imgkit.exe",
+            "lpmake.exe",
+            "magiskboot.exe",
+            "make_ext4fs.exe",
+            "mke2fs.exe",
+            "mkfs.erofs.exe",
+            "mkfs.f2fs.exe",
+            "mv.exe",
+            "sload.f2fs.exe",
+            "zstd.exe"
+        ]
+    }
+}
